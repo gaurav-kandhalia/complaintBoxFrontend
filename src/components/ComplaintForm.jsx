@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { createComplaint } from '../service/complaint.service';
 
 const CLASSES = [
@@ -45,17 +46,17 @@ function ComplaintForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1.5">
             Class
           </label>
           <select
             value={formData.className}
             onChange={(e) => setFormData({ ...formData, className: e.target.value })}
             required
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3 py-2.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
           >
             <option value="">Select Class</option>
             {CLASSES.map((cls) => (
@@ -67,14 +68,14 @@ function ComplaintForm() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1.5">
             Section
           </label>
           <select
             value={formData.section}
             onChange={(e) => setFormData({ ...formData, section: e.target.value })}
             required
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3 py-2.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
           >
             <option value="">Select Section</option>
             {SECTIONS.map((sec) => (
@@ -86,14 +87,14 @@ function ComplaintForm() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1.5">
             Floor
           </label>
           <select
             value={formData.floor}
             onChange={(e) => setFormData({ ...formData, floor: e.target.value })}
             required
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3 py-2.5 text-sm text-slate-100 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
           >
             <option value="">Select Floor</option>
             {FLOORS.map((f) => (
@@ -106,8 +107,8 @@ function ComplaintForm() {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-700 mb-1">
-          Complaint
+        <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1.5">
+          Complaint Details
         </label>
         <textarea
           placeholder="Describe the issue..."
@@ -115,29 +116,33 @@ function ComplaintForm() {
           value={formData.complaint}
           onChange={(e) => setFormData({ ...formData, complaint: e.target.value })}
           required
-          className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
         />
       </div>
 
-      <button
+      <motion.button
+        whileHover={{ scale: 1.01 }}
+        whileTap={{ scale: 0.98 }}
         type="submit"
-        className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 active:bg-blue-800 transition-colors cursor-pointer"
+        className="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 transition-shadow cursor-pointer"
       >
         Submit Complaint
-      </button>
+      </motion.button>
 
       {status.message && (
-        <p
-          className={`rounded-lg px-3.5 py-2.5 text-sm font-medium ${
+        <motion.p
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          className={`rounded-xl px-4 py-3 text-sm font-medium border ${
             status.type === 'success'
-              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+              ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
               : status.type === 'error'
-              ? 'bg-red-50 text-red-700 border border-red-200'
-              : 'bg-slate-100 text-slate-700'
+              ? 'bg-red-500/10 text-red-300 border-red-500/30'
+              : 'bg-slate-800 text-slate-300 border-slate-700'
           }`}
         >
           {status.message}
-        </p>
+        </motion.p>
       )}
     </form>
   );
