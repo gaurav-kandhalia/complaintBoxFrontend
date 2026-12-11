@@ -1,10 +1,61 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+
+function SnowOverlay() {
+  const snowflakes = useMemo(
+    () =>
+      Array.from({ length: 65 }, (_, i) => ({
+        id: i,
+        left: `${Math.random() * 100}vw`,
+        size: Math.random() * 6 + 3,
+        duration: Math.random() * 3 + 3,
+        delay: Math.random() * 2,
+        drift: (Math.random() - 0.5) * 80,
+        opacity: Math.random() * 0.6 + 0.4,
+      })),
+    []
+  );
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.4 }}
+      className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
+    >
+      {snowflakes.map((flake) => (
+        <motion.div
+          key={flake.id}
+          initial={{ y: '-5vh', x: 0, opacity: 0 }}
+          animate={{
+            y: '105vh',
+            x: [0, flake.drift, -flake.drift * 0.5, flake.drift * 0.5],
+            opacity: [0, flake.opacity, flake.opacity, 0],
+          }}
+          transition={{
+            duration: flake.duration,
+            delay: flake.delay,
+            repeat: Infinity,
+            ease: 'linear',
+          }}
+          style={{
+            left: flake.left,
+            width: flake.size,
+            height: flake.size,
+          }}
+          className="absolute top-0 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]"
+        />
+      ))}
+    </motion.div>
+  );
+}
 
 function HomePage() {
   const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState(0);
+  const [isSnowing, setIsSnowing] = useState(false);
 
   const steps = [
     {
@@ -26,6 +77,9 @@ function HomePage() {
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-xl shadow-2xl">
+      {/* Falling Snow Overlay (only active when hovering Gaurav Kandhalia) */}
+      <AnimatePresence>{isSnowing && <SnowOverlay />}</AnimatePresence>
+
       {/* Ambient Animated Background Blobs */}
       <motion.div
         animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
@@ -38,7 +92,7 @@ function HomePage() {
         className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"
       />
 
-      <div className="relative p-8 sm:p-10">
+      <div className="relative z-10 p-8 sm:p-10">
         {/* Live Network Status Badge */}
         <motion.div
           initial={{ opacity: 0, x: -10 }}
@@ -130,9 +184,14 @@ function HomePage() {
           <span>Classroom Complaint Management • v1.0</span>
           <span className="font-medium text-slate-400">
             Designed &amp; Built by{' '}
-            <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-semibold text-cyan-300">
+            <motion.span
+              onMouseEnter={() => setIsSnowing(true)}
+              onMouseLeave={() => setIsSnowing(false)}
+              whileHover={{ scale: 1.06 }}
+              className="inline-block cursor-pointer rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-semibold text-cyan-300 transition-shadow hover:border-cyan-400/60 hover:shadow-[0_0_12px_rgba(34,211,238,0.35)]"
+            >
               Gaurav Kandhalia
-            </span>
+            </motion.span>
           </span>
         </div>
       </div>
