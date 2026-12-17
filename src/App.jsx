@@ -1,9 +1,22 @@
-import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useLocation,
+  Navigate,
+} from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import InteractiveCursor from './components/InteractiveCursor';
 import HomePage from './pages/HomePage';
 import SubmitPage from './pages/SubmitPage';
 import ReceivePage from './pages/RecievePage';
+import LoginPage from './pages/LoginPage';
+import { isAuthenticated } from './service/auth.service';
+
+function ProtectedRoute({ children }) {
+  return isAuthenticated() ? children : <Navigate to="/login" replace />;
+}
 
 function Header() {
   const location = useLocation();
@@ -53,7 +66,15 @@ function AnimatedRoutes() {
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/submit" element={<SubmitPage />} />
-          <Route path="/admin" element={<ReceivePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <ReceivePage />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </motion.div>
     </AnimatePresence>
