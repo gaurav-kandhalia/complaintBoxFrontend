@@ -17,7 +17,7 @@ const FLOORS = [
   { label: '3rd Floor (3)', value: 3 },
 ];
 
-function ComplaintForm() {
+function ComplaintForm({ onSuccess }) {
   const [formData, setFormData] = useState({
     className: '',
     section: '',
@@ -42,6 +42,7 @@ function ComplaintForm() {
       if (data.success) {
         setIsSubmitted(true);
         setFormData({ className: '', section: '', floor: '', complaint: '' });
+        onSuccess?.();
       }
     } catch (err) {
       setErrorMsg(

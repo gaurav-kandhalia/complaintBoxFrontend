@@ -84,7 +84,7 @@ function ReceivePage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-lg font-semibold text-slate-100">
-            Received Complaints <span className="text-sky-400">(Computer 1)</span>
+            Received Complaints 
           </h3>
           <p className="text-xs text-slate-400">
             Filter complaints by class, section, floor, or resolution status
